@@ -20,6 +20,22 @@ describe('loadConfig', () => {
     expect(config.server.trustProxy).toBe(true);
   });
 
+  describe('TRUST_PROXY', () => {
+    it.each([
+      ['false', false],
+      ['0', false],
+      ['1', 1],
+      ['3', 3],
+      ['true', true],
+    ])('maps "%s" to %p', (raw, expected) => {
+      expect(loadConfig({ ...TEST_ENV, TRUST_PROXY: raw }).server.trustProxy).toBe(expected);
+    });
+
+    it.each(['yes', '-1', '1.5', '11', ''])('rejects "%s"', (raw) => {
+      expect(() => loadConfig({ ...TEST_ENV, TRUST_PROXY: raw })).toThrow('TRUST_PROXY');
+    });
+  });
+
   it('normalises APP_ORIGIN to a bare origin', () => {
     const config = loadConfig({ ...TEST_ENV, APP_ORIGIN: 'http://localhost:5173/some/path' });
     expect(config.app.origin).toBe('http://localhost:5173');
@@ -66,8 +82,13 @@ describe('loadConfig', () => {
       ['RATE_LIMIT_ENABLED', { RATE_LIMIT_ENABLED: 'false' }],
       ['APP_ORIGIN', { APP_ORIGIN: 'http://cloudex.example.com' }],
       ['APP_ORIGIN', { APP_ORIGIN: 'http://localhost.evil.example' }],
+      ['TRUST_PROXY', { TRUST_PROXY: 'true' }],
     ])('refuses to start in production when %s is unsafe', (variable, override) => {
       expect(() => loadConfig({ ...SAFE_PRODUCTION, ...override })).toThrow(variable);
+    });
+
+    it('accepts a proxy hop count in production (behind a PaaS load balancer)', () => {
+      expect(loadConfig({ ...SAFE_PRODUCTION, TRUST_PROXY: '1' }).server.trustProxy).toBe(1);
     });
 
     it('allows plain http on localhost (a production build tried out locally)', () => {
