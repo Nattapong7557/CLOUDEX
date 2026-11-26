@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLOUDEX — UI Mockups (5 แบบ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Thai:wght@500;700&family=Prompt:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans Thai", system-ui, sans-serif; background: #e9ebef; color: #1b1f24; }
+
+  /* ---------- Picker (outside the mockup) ---------- */
+  .picker { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #d8dce3; padding: 14px 28px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .picker h1 { font-size: 16px; font-weight: 700; margin-right: 8px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab { border: 1px solid #cfd5de; background: #fff; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+  .tab:hover { border-color: #8a94a6; }
+  .tab[aria-selected="true"] { background: #1b1f24; color: #fff; border-color: #1b1f24; }
+  .desc { padding: 18px 28px 0; max-width: 1240px; margin: 0 auto; }
+  .desc h2 { font-size: 20px; }
+  .desc p { color: #4a5363; font-size: 14px; margin-top: 4px; }
+  .stage { padding: 18px 28px 40px; overflow-x: auto; }
+
+  /* ---------- Theme tokens ---------- */
+  .app {
+    --bw: 1px; --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+    --font-head: "IBM Plex Sans Thai", sans-serif; --font-num: inherit;
+    font-family: "IBM Plex Sans Thai", sans-serif;
+    width: 1240px; min-width: 1240px; height: 780px; margin: 0 auto;
+    display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 64px 1fr;
+    background: var(--bg); color: var(--text); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.18);
+  }
+  /* 1 — Clean Light */
+  .t1 { --bg:#f6f8fc; --surface:#fff; --surface2:#f1f4f9; --text:#1f2937; --muted:#6b7280; --border:#e3e8ef;
+        --accent:#1a73e8; --accent-text:#fff; --acc-a:#1a73e8; --acc-b:#0f9d58; --nav-bg:#fff; --side-bg:#f6f8fc;
+        --side-text:#374151; --side-active:#e3edfd; --side-active-text:#1a56c4; --ok:#0f9d58; --warn:#e37400; }
+  /* 2 — Midnight Dark */
+  .t2 { --bg:#0b0f17; --surface:#121826; --surface2:#182033; --text:#e6edf3; --muted:#8b98ad; --border:#232e44;
+        --accent:#22d3ee; --accent-text:#04111a; --acc-a:#22d3ee; --acc-b:#a78bfa; --nav-bg:#0e1420; --side-bg:#0e1420;
+        --side-text:#a9b4c7; --side-active:rgba(34,211,238,.12); --side-active-text:#67e8f9; --ok:#34d399; --warn:#fbbf24;
+        --shadow: 0 0 0 1px rgba(255,255,255,.02); --font-num:"JetBrains Mono", monospace; }
+  /* 3 — Aurora Glass */
+  .t3 { --bg: radial-gradient(1200px 600px at 10% 0%, #7c3aed 0%, transparent 60%), radial-gradient(900px 600px at 100% 100%, #ec4899 0%, transparent 55%), linear-gradient(135deg,#1e1b4b,#312e81 50%,#0f172a);
+        --surface:rgba(255,255,255,.10); --surface2:rgba(255,255,255,.08); --text:#fff; --muted:rgba(255,255,255,.68);
+        --border:rgba(255,255,255,.18); --accent:#fff; --accent-text:#4c1d95; --acc-a:#93c5fd; --acc-b:#f9a8d4;
+        --nav-bg:rgba(255,255,255,.06); --side-bg:rgba(255,255,255,.04); --side-text:rgba(255,255,255,.8);
+        --side-active:rgba(255,255,255,.18); --side-active-text:#fff; --ok:#86efac; --warn:#fde68a;
+        --radius:20px; --shadow: 0 8px 32px rgba(0,0,0,.25); font-family:"Prompt",sans-serif; --font-head:"Prompt",sans-serif; }
+  .t3 .card, .t3 .navbar, .t3 .sidebar, .t3 .search { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  /* 4 — Neo-Brutalism */
+  .t4 { --bg:#fff7d6; --surface:#fff; --surface2:#fff7d6; --text:#111; --muted:#4b4b4b; --border:#111;
+        --accent:#111; --accent-text:#ffd60a; --acc-a:#5b8cff; --acc-b:#ff5c8a; --nav-bg:#ffd60a; --side-bg:#fff7d6;
+        --side-text:#111; --side-active:#111; --side-active-text:#ffd60a; --ok:#0a8f4a; --warn:#d94800;
+        --bw:3px; --radius:8px; --shadow:5px 5px 0 #111; font-family:"Prompt",sans-serif;
+        --font-head:"Space Grotesk","Prompt",sans-serif; --font-num:"Space Grotesk",sans-serif; }
+  .t4 .stat:nth-child(1){background:#a0e7ff} .t4 .stat:nth-child(2){background:#ffb3c7}
+  .t4 .stat:nth-child(3){background:#b8f5b0} .t4 .stat:nth-child(4){background:#e4c6ff}
+  .t4 .navbar { border-bottom: 3px solid #111; } .t4 .sidebar { border-right: 3px solid #111; }
+  .t4 .brand-name { letter-spacing: .5px; }
+  /* 5 — Warm Minimal */
+  .t5 { --bg:#fbfaf7; --surface:#fff; --surface2:#f5f2ec; --text:#2b2620; --muted:#857b6e; --border:#ebe5da;
+        --accent:#c2410c; --accent-text:#fff; --acc-a:#c2410c; --acc-b:#4d7c0f; --nav-bg:#fbfaf7; --side-bg:#f5f2ec;
+        --side-text:#5c5348; --side-active:#fff; --side-active-text:#2b2620; --ok:#4d7c0f; --warn:#b45309;
+        --radius:6px; --shadow:none; --font-head:"Noto Serif Thai",serif; }
+  .t5 .side-item.active { box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+  /* ---------- Shared layout ---------- */
+  .i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .navbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: var(--nav-bg); border-bottom: var(--bw) solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; width: 204px; }
+  .brand-logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); }
+  .t4 .brand-logo { border: 3px solid #111; }
+  .brand-name { font-family: var(--font-head); font-weight: 700; font-size: 18px; line-height: 1; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .search { flex: 1; max-width: 560px; display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 40px; border-radius: 999px; background: var(--surface2); border: var(--bw) solid var(--border); color: var(--muted); font-size: 14px; }
+  .t4 .search { background: #fff; border-radius: 8px; }
+  .t5 .search { border-radius: 6px; }
+  .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: calc(var(--radius) - 2px); border: var(--bw) solid transparent; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .t4 .btn-primary { border-color: #111; box-shadow: 3px 3px 0 #111; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .icon-btn { position: relative; width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; color: var(--text); border: var(--bw) solid var(--border); background: var(--surface); }
+  .t4 .icon-btn { border-radius: 8px; }
+  .badge-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .profile { display: flex; align-items: center; gap: 10px; padding-left: 8px; }
+  .avatar { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; background: var(--surface2); border: var(--bw) solid var(--border); }
+  .profile small { display: block; color: var(--muted); font-size: 11px; }
+  .profile b { font-size: 13px; }
+
+  .sidebar { background: var(--side-bg); border-right: var(--bw) solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .side-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 12px 6px; }
+  .side-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: calc(var(--radius) - 2px); color: var(--side-text); font-size: 14px; font-weight: 500; }
+  .side-item.active { background: var(--side-active); color: var(--side-active-text); font-weight: 600; }
+  .side-item .pill { margin-left: auto; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--warn); color: #fff; }
+  .side-bottom { margin-top: auto; padding: 12px; border-radius: var(--radius); background: var(--surface); border: var(--bw) solid var(--border); box-shadow: var(--shadow); font-size: 12px; color: var(--muted); }
+  .side-bottom b { color: var(--text); font-size: 13px; }
+
+  .main { padding: 24px 28px; overflow: hidden; display: flex; flex-direction: column; gap: 18px; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; }
+  .page-head h3 { font-family: var(--font-head); font-size: 26px; font-weight: 700; }
+  .page-head p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .card { background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { padding: 16px 18px; }
+  .stat .label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .t4 .stat .label { color: #111; font-weight: 600; }
+  .stat .value { font-family: var(--font-num); font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .stat .value small { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+  .accounts { display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 16px; }
+  .acc { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .acc-top { display: flex; align-items: center; gap: 12px; }
+  .acc-avatar { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 700; }
+  .t4 .acc-avatar { border: 3px solid #111; color: #111; }
+  .acc-email { font-weight: 600; font-size: 14px; }
+  .acc-meta { font-size: 12px; color: var(--muted); }
+  .status { margin-left: auto; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
+  .status.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+  .status.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+  .bar { height: 8px; border-radius: 999px; background: var(--surface2); overflow: hidden; border: var(--bw) solid var(--border); }
+  .t1 .bar, .t2 .bar, .t3 .bar, .t5 .bar { border: none; }
+  .bar span { display: block; height: 100%; border-radius: 999px; }
+  .acc-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .acc-add { display: grid; place-items: center; text-align: center; gap: 8px; border-style: dashed; color: var(--muted); font-size: 14px; font-weight: 600; box-shadow: none; }
+  .acc-add .plus { width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; border: var(--bw) dashed var(--border); font-size: 22px; margin: 0 auto 6px; }
+
+  .table-card { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .table-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: var(--bw) solid var(--border); }
+  .table-head h4 { font-family: var(--font-head); font-size: 16px; }
+  .filters { display: flex; gap: 6px; }
+  .chip { font-size: 12px; padding: 5px 12px; border-radius: 999px; border: var(--bw) solid var(--border); color: var(--muted); }
+  .chip.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 10px 18px; }
+  td { padding: 10px 18px; border-top: 1px solid var(--border); }
+  .t4 td { border-top: 2px solid #111; }
+  .fname { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+  .ftype { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #fff; letter-spacing: .02em; }
+  .t4 .ftype { border: 2px solid #111; }
+  .x { background: #1e8e3e; } .p { background: #d24726; } .d { background: #2b579a; } .f { background: #d93025; } .g { background: #8e44ad; }
+  .acc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface2); }
+  .acc-tag i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+  .num { font-family: var(--font-num); color: var(--muted); }
+  .row-actions { color: var(--muted); letter-spacing: 2px; text-align: right; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+</svg>
+
+<div class="picker">
+  <h1>CLOUDEX · เลือกสไตล์หน้าเว็บ</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-theme="t1" aria-selected="true">1 · Clean Light</button>
+    <button class="tab" role="tab" data-theme="t2" aria-selected="false">2 · Midnight Dark</button>
+    <button class="tab" role="tab" data-theme="t3" aria-selected="false">3 · Aurora Glass</button>
+    <button class="tab" role="tab" data-theme="t4" aria-selected="false">4 · Neo-Brutalism</button>
+    <button class="tab" role="tab" data-theme="t5" aria-selected="false">5 · Warm Minimal</button>
+  </div>
+</div>
+
+<div class="desc"><h2 id="desc-title"></h2><p id="desc-text"></p></div>
+
+<div class="stage">
+  <div class="app t1" id="app">
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-logo"><svg class="i"><use href="#i-cloud"/></svg></div>
+        <div><div class="brand-name">CLOUDEX</div><div class="brand-sub">Multi-Drive</div></div>
+      </div>
+      <div class="search"><svg class="i"><use href="#i-search"/></svg>ค้นหาไฟล์จากทุกบัญชี Google Drive…</div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost"><svg class="i"><use href="#i-sync"/></svg>Sync</button>
+        <div class="icon-btn"><svg class="i"><use href="#i-bell"/></svg><span class="badge-dot">3</span></div>
+        <div class="profile">
+          <div class="avatar">ท</div>
+          <div><b>ผู้ใช้ทดสอบ</b><small>Customer</small></div>
+        </div>
+        <div class="icon-btn" title="Logout"><svg class="i"><use href="#i-logout"/></svg></div>
+      </div>
+    </header>
+
+    <nav class="sidebar">
+      <div class="side-item active"><svg class="i"><use href="#i-grid"/></svg>Dashboard</div>
+      <div class="side-item"><svg class="i"><use href="#i-file"/></svg>All Files</div>
+      <div class="side-item"><svg class="i"><use href="#i-drive"/></svg>My Drives</div>
+      <div class="side-item"><svg class="i"><use href="#i-upload"/></svg>Upload Files</div>
+      <div class="side-item"><svg class="i"><use href="#i-clock"/></svg>Recent Files</div>
+      <div class="side-item"><svg class="i"><use href="#i-trash"/></svg>Trash</div>
+      <div class="side-item"><svg class="i"><use href="#i-activity"/></svg>Sync Status<span class="pill">1</span></div>
+      <div class="side-label">ระบบ</div>
+      <div class="side-item"><svg class="i"><use href="#i-settings"/></svg>Settings</div>
+      <div class="side-bottom">
+        พื้นที่รวมทุกบัญชี<br><b>18.4 GB จาก 30 GB</b>
+        <div class="bar" style="margin-top:8px"><span style="width:61%;background:var(--accent)"></span></div>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div><h3>Dashboard</h3><p>ภาพรวมทุกบัญชี Google Drive ของคุณในที่เดียว</p></div>
+        <button class="btn btn-primary"><svg class="i"><use href="#i-upload"/></svg>อัปโหลดไฟล์</button>
+      </div>
+
+      <section class="stats">
+        <div class="card stat"><div class="label"><svg class="i"><use href="#i-file"/></svg>ไฟล์ทั้งหมด</div><div class="value">1,248</div></div>
+        <div class="card stat"><div class="label"><svg class="i"><use href="#i-drive"/></svg>บัญชีที่เชื่อมต่อ</div><div class="value">2 <small>บัญชี</small></div></div>
+        <div class="card stat"><div class="label"><svg class="i"><use href="#i-cloud"/></svg>พื้นที่ใช้รวม</div><div class="value">18.4 <small>/ 30 GB</small></div></div>
+        <div class="card stat"><div class="label"><svg class="i"><use href="#i-sync"/></svg>ซิงค์ล่าสุด</div><div class="value">2 <small>นาทีที่แล้ว</small></div></div>
+      </section>
+
+      <section class="accounts">
+        <div class="card acc">
+          <div class="acc-top">
+            <div class="acc-avatar" style="background:var(--acc-a)">W</div>
+            <div><div class="acc-email">work.demo@gmail.com</div><div class="acc-meta">842 ไฟล์</div></div>
+            <span class="status ok">ซิงค์แล้ว</span>
+          </div>
+          <div class="bar"><span style="width:75%;background:var(--acc-a)"></span></div>
+          <div class="acc-foot"><span>ใช้ไป 11.2 GB จาก 15 GB</span><span>75%</span></div>
+        </div>
+        <div class="card acc">
+          <div class="acc-top">
+            <div class="acc-avatar" style="background:var(--acc-b)">P</div>
+            <div><div class="acc-email">personal.demo@gmail.com</div><div class="acc-meta">406 ไฟล์</div></div>
+            <span class="status warn">ต้องเชื่อมต่อใหม่</span>
+          </div>
+          <div class="bar"><span style="width:48%;background:var(--acc-b)"></span></div>
+          <div class="acc-foot"><span>ใช้ไป 7.2 GB จาก 15 GB</span><span>48%</span></div>
+        </div>
+        <div class="card acc acc-add"><div><div class="plus">+</div>เชื่อมบัญชี Google</div></div>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-head">
+          <h4>ไฟล์ที่แก้ไขล่าสุด</h4>
+          <div class="filters"><span class="chip on">ทุกบัญชี</span><span class="chip">work</span><span class="chip">personal</span></div>
+        </div>
+        <table>
+          <thead><tr><th>ชื่อไฟล์</th><th>บัญชี</th><th>แก้ไขล่าสุด</th><th>ขนาด</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="fname"><span class="ftype x">XLS</span>งบประมาณ_Q4.xlsx</div></td><td><span class="acc-tag"><i style="background:var(--acc-a)"></i>work</span></td><td>2 ชม.ที่แล้ว</td><td class="num">248 KB</td><td class="row-actions">•••</td></tr>
+            <tr><td><div class="fname"><span class="ftype p">PPT</span>Pitch_CLOUDEX.pptx</div></td><td><span class="acc-tag"><i style="background:var(--acc-b)"></i>personal</span></td><td>เมื่อวาน</td><td class="num">5.1 MB</td><td class="row-actions">•••</td></tr>
+            <tr><td><div class="fname"><span class="ftype d">DOC</span>รายงานโปรเจกต์จบ.docx</div></td><td><span class="acc-tag"><i style="background:var(--acc-a)"></i>work</span></td><td>เมื่อวาน</td><td class="num">1.2 MB</td><td class="row-actions">•••</td></tr>
+            <tr><td><div class="fname"><span class="ftype f">PDF</span>UCS_Paper_2017.pdf</div></td><td><span class="acc-tag"><i style="background:var(--acc-b)"></i>personal</span></td><td>3 วันที่แล้ว</td><td class="num">890 KB</td><td class="row-actions">•••</td></tr>
+            <tr><td><div class="fname"><span class="ftype g">IMG</span>ภาพหน้าจอ_Dashboard.png</div></td><td><span class="acc-tag"><i style="background:var(--acc-a)"></i>work</span></td><td>5 วันที่แล้ว</td><td class="num">640 KB</td><td class="row-actions">•••</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  const DESCRIPTIONS = {
+    t1: ["1 · Clean Light", "สะอาด สว่าง คล้าย Google Drive — ผู้ใช้คุ้นตาทันที อ่านง่าย เหมาะกับการ demo ต่อหน้ากรรมการ ปลอดภัยที่สุด"],
+    t2: ["2 · Midnight Dark", "โทนมืดแบบเครื่องมือนักพัฒนา ตัวเลขใช้ฟอนต์ monospace ดูเทคนิคและทันสมัย สบายตาเวลาใช้นาน"],
+    t3: ["3 · Aurora Glass", "พื้นหลังไล่สี การ์ดโปร่งแสงแบบกระจกฝ้า (glassmorphism) สวยโดดเด่น สะดุดตาตอนนำเสนอ แต่ต้องระวังเรื่องความคมชัดของตัวอักษร"],
+    t4: ["4 · Neo-Brutalism", "ขอบหนา เงาทึบ สีสดตัดกัน มีเอกลักษณ์ชัด ไม่เหมือนใคร จำง่าย ดูสนุกและกล้า"],
+    t5: ["5 · Warm Minimal", "โทนอบอุ่น หัวข้อใช้ฟอนต์มีเชิง ไม่มีเงา เรียบหรูคล้าย Notion ดูเป็นผู้ใหญ่และสงบ"],
+  };
+  const app = document.getElementById("app");
+  const tabs = document.querySelectorAll(".tab");
+  function selectTheme(theme) {
+    app.className = "app " + theme;
+    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.theme === theme)));
+    const [title, text] = DESCRIPTIONS[theme];
+    document.getElementById("desc-title").textContent = title;
+    document.getElementById("desc-text").textContent = text;
+  }
+  tabs.forEach(t => t.addEventListener("click", () => selectTheme(t.dataset.theme)));
+  selectTheme("t1");
+</script>
+</body>
+</html>

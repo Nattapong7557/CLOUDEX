@@ -1,0 +1,67 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) 7fr;
+  min-height: 100%;
+}
+
+.brandPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-10);
+  background: var(--color-surface-muted);
+  border-right: 1px solid var(--color-border);
+}
+
+.headline {
+  font-size: var(--text-2xl);
+  max-width: 18ch;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+
+.highlights li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.highlights svg {
+  color: var(--color-accent);
+  flex: none;
+}
+
+.footnote {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.formPanel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+}
+
+.formCard {
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    display: none;
+  }
+}

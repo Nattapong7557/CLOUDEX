@@ -1,0 +1,8 @@
+.body {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.body > * + * {
+  margin-top: var(--space-3);
+}

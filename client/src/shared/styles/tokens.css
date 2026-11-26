@@ -1,0 +1,63 @@
+/*
+ * Design tokens — Style 5 "Warm Minimal" (see design/mockups.html).
+ *
+ * Every color, size and radius in the app comes from these variables. Components never hard-code
+ * values, so the whole look can be changed here in one place.
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f2ec;
+  --color-border: #ebe5da;
+  --color-border-strong: #d9d0c1;
+
+  /* Text */
+  --color-text: #2b2620;
+  --color-text-muted: #857b6e;
+  --color-text-inverse: #ffffff;
+
+  /* Brand + status */
+  --color-accent: #c2410c;
+  --color-accent-hover: #a8380a;
+  --color-accent-soft: #fbeee6;
+  --color-success: #4d7c0f;
+  --color-success-soft: #eef5e3;
+  --color-warning: #b45309;
+  --color-warning-soft: #fdf1e2;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdecec;
+  --color-focus: #c2410c;
+
+  /* Typography */
+  --font-body: 'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Noto Serif Thai', Georgia, serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Shape — Warm Minimal: small radius, no shadows */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --navbar-height: 64px;
+  --sidebar-width: 240px;
+
+  /* Motion */
+  --transition-fast: 120ms ease;
+}

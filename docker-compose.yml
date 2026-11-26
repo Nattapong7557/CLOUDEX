@@ -1,0 +1,24 @@
+# Local development database.
+# Values can be overridden from a root-level .env file (see server/.env.example for DATABASE_URL).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudex-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cloudex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudex_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-cloudex}
+    ports:
+      # Bound to localhost only — the database is never exposed to the network.
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - cloudex-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cloudex-pgdata:

@@ -1,0 +1,46 @@
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: #6b7280;
+}
+
+.icon[data-category='folder'] {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.icon[data-category='document'] {
+  background: #2b579a;
+}
+
+.icon[data-category='spreadsheet'] {
+  background: #1e8e3e;
+}
+
+.icon[data-category='presentation'] {
+  background: #d24726;
+}
+
+.icon[data-category='pdf'] {
+  background: #c5221f;
+}
+
+.icon[data-category='image'] {
+  background: #7e3fa8;
+}
+
+.icon[data-category='video'] {
+  background: #a3245a;
+}
+
+.icon[data-category='audio'] {
+  background: #0f766e;
+}
