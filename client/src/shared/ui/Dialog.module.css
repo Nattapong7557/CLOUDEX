@@ -1,4 +1,7 @@
 .dialog {
+  /* A modal <dialog> is centred by the browser's own `margin: auto`. The global reset
+     (`* { margin: 0 }`) removes it, which pinned every dialog to the top-left corner. */
+  margin: auto;
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
