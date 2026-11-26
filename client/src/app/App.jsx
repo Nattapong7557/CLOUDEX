@@ -2,10 +2,10 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { RouterProvider } from 'react-router/dom';
 
-import { authKeys } from '../features/auth/hooks/useAuth.js';
 import { setSessionExpiredHandler } from '../shared/api/httpClient.js';
 import { createQueryClient } from './queryClient.js';
 import { createAppRouter } from './router.jsx';
+import { endSession } from './session.js';
 
 /**
  * Builds the query cache and connects the HTTP layer to it: when a session can no longer be
@@ -17,10 +17,7 @@ import { createAppRouter } from './router.jsx';
  */
 function createWiredQueryClient() {
   const queryClient = createQueryClient();
-  setSessionExpiredHandler(() => {
-    queryClient.clear();
-    queryClient.setQueryData(authKeys.currentUser, null);
-  });
+  setSessionExpiredHandler(() => endSession(queryClient));
   return queryClient;
 }
 
