@@ -12,12 +12,42 @@ const booleanFromString = (defaultValue) =>
     .default(defaultValue)
     .transform((value) => value === 'true');
 
+const MAX_PROXY_HOPS = 10;
+
+/**
+ * How many reverse proxies sit in front of the app, as Express's `trust proxy` setting.
+ *
+ * - "false" / "0" → trust no proxy: `req.ip` is the TCP peer (local development).
+ * - "1", "2", … → trust exactly that many hops. `req.ip` is read from `X-Forwarded-For` counting
+ *   from the right, so a client cannot fake its IP by sending its own header.
+ * - "true" → trust EVERY hop. The left-most `X-Forwarded-For` entry wins, and the client writes that
+ *   entry, so anyone could pick a new IP per request and dodge the per-IP rate limits. Allowed only
+ *   outside production (see `productionIssues`).
+ */
+const trustProxyFromString = z
+  .string()
+  .trim()
+  .default('false')
+  .refine(
+    (value) =>
+      value === 'true' ||
+      value === 'false' ||
+      (/^\d+$/.test(value) && Number(value) <= MAX_PROXY_HOPS),
+    { message: `must be "false", "true" or a proxy hop count from 0 to ${MAX_PROXY_HOPS}` },
+  )
+  .transform((value) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    const hops = Number(value);
+    return hops === 0 ? false : hops;
+  });
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   APP_ORIGIN: z.url(),
-  TRUST_PROXY: booleanFromString('false'),
+  TRUST_PROXY: trustProxyFromString,
   API_DOCS_ENABLED: booleanFromString('true'),
   DATABASE_URL: z.url(),
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
@@ -70,6 +100,13 @@ function productionIssues(env) {
   }
   if (!env.RATE_LIMIT_ENABLED) {
     issues.push({ path: ['RATE_LIMIT_ENABLED'], message: 'must be true in production' });
+  }
+  if (env.TRUST_PROXY === true) {
+    issues.push({
+      path: ['TRUST_PROXY'],
+      message:
+        'must be a proxy hop count (e.g. 1) in production — "true" lets clients fake their IP and bypass rate limits',
+    });
   }
   return issues;
 }
@@ -187,7 +224,7 @@ function deepFreeze(object) {
  * @typedef {object} AppConfig
  * @property {'development'|'test'|'production'} env
  * @property {boolean} isProduction
- * @property {{ port: number, trustProxy: boolean }} server
+ * @property {{ port: number, trustProxy: boolean | number }} server
  * @property {{ origin: string }} app
  * @property {{ level: string, pretty: boolean }} log
  * @property {{ url: string, poolMax: number }} database
